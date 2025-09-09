@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inicio de Sesión</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+  <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-md">
+    <h2 class="mb-6 text-4xl font-bold font-heading text-center leading-tight">Iniciar Sesión</h2>
+    <p class="mb-8 text-lg text-gray-600 text-center">Accede a tu cuenta existente</p>
+
+    <form class="login-form" action="#" method="post">
+      <div class="mb-4">
+        <label class="block mb-2 font-medium text-gray-700">Nombre de usuario</label>
+        <input type="text" class="login-username-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required />
+      </div>
+      
+      <div class="mb-6">
+        <label class="block mb-2 font-medium text-gray-700">Contraseña</label>
+        <input type="password" class="login-password-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required />
+      </div>
+
+      <button type="submit" class="login-btn w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg transition duration-200">
+        Iniciar Sesión
+      </button>
+    </form>
+
+    <div class="text-center mt-6">
+      <p class="text-gray-600">¿No tienes una cuenta?</p>
+      <button type="button" class="mt-2 text-indigo-600 hover:underline font-medium" onclick="window.location.href='../crear_usuario/registrar.html'">
+        Crear nueva cuenta
+      </button>
+    </div>
+  </div>
+
+  <script src="logica.js"></script>
+</body>
+</html>
