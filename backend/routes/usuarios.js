@@ -48,4 +48,14 @@ router.delete("/:id", (req, res) => {
   });
 });
 
+router.post("/login", (req, res) => {
+    const { nombre, contraseña } = req.body;
+    db.query("CALL sp_login(?, ?)", [nombre, contraseña], (err, results) => {
+        if (err) return res.status(500).json({ error: err });
+        const usuario = results[0][0];
+        if (!usuario) return res.status(401).json({ error: "Credenciales incorrectas" });
+        res.json(usuario);
+    });
+});
+
 export default router;

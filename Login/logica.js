@@ -88,37 +88,38 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // === LOGIN ===
-  if (loginForm) {
+if (loginForm) {
     loginForm.addEventListener("submit", async function (e) {
-      e.preventDefault();
+        e.preventDefault();
 
-      const username = document.querySelector(".login-username-input").value;
-      const password = document.querySelector(".login-password-input").value;
+        const username = document.querySelector(".login-username-input").value;
+        const password = document.querySelector(".login-password-input").value;
 
-      if (!username || !password) {
-        alert("Por favor, completa todos los campos.");
-        return;
-      }
-
-      try {
-        const res = await fetch("http://localhost:3000/usuarios");
-        const usuarios = await res.json();
-
-        const usuario = usuarios.find(
-          (u) => u.nombre === username && u.contraseña === password
-        );
-
-        if (usuario) {
-          alert("¡Inicio de sesión exitoso!");
-          localStorage.setItem("activeUser", JSON.stringify(usuario));
-          window.location.href = "../inicio/inicio.html";
-        } else {
-          alert("Nombre de usuario o contraseña incorrectos.");
+        if (!username || !password) {
+            alert("Por favor, completa todos los campos.");
+            return;
         }
-      } catch (error) {
-        console.error("Error al iniciar sesión:", error);
-        alert("Error de conexión con el servidor.");
-      }
+
+        try {
+            const res = await fetch("http://localhost:3000/usuarios/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ nombre: username, contraseña: password })
+            });
+
+            const usuario = await res.json();
+
+            if (res.ok && usuario.id_usuario) {
+                alert("¡Inicio de sesión exitoso!");
+                localStorage.setItem("activeUser", JSON.stringify(usuario));
+                window.location.href = "../inicio/inicio.html";
+            } else {
+                alert("Nombre de usuario o contraseña incorrectos.");
+            }
+        } catch (error) {
+            console.error("Error al iniciar sesión:", error);
+            alert("Error de conexión con el servidor.");
+        }
     });
-  }
+}
 });
